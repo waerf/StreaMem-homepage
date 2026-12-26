@@ -1,0 +1,32 @@
+index.html
+  h_eeb10feb3e474b 1-463
+static/css/bulma-carousel.min.css
+  h_eeb10feb3e474b 1
+static/css/bulma-slider.min.css
+  h_eeb10feb3e474b 1
+static/css/bulma.min.css
+  h_eeb10feb3e474b 1
+static/css/fontawesome.all.min.css
+  h_eeb10feb3e474b 1-5
+static/css/index.css
+  h_eeb10feb3e474b 1-840
+static/js/bulma-carousel.min.js
+  h_eeb10feb3e474b 1
+static/js/bulma-slider.min.js
+  h_eeb10feb3e474b 1
+static/js/fontawesome.all.min.js
+  h_eeb10feb3e474b 1-5
+static/js/index.js
+  h_eeb10feb3e474b 1-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "083ebe652ee090c9c648a2d3599ac6f0d7d63ef9",
+  "prompts": {},
+  "humans": {
+    "h_eeb10feb3e474b": {
+      "author": "waerf <1622484392@qq.com>"
+    }
+  }
+}
