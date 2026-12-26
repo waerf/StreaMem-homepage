@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <!-- TODO: 论文标题 + 作者 -->
+  <meta name="title" content="StreaMem: Can MLLMs Understand Real-World Streams with Long-Term Memory?">
+  <!-- TODO: 150-160 字符的研究简介（SEO/分享用） -->
+  <meta name="description" content="StreaMem evaluates real-time processing and long-term memory in MLLMs under real streaming, with 210 videos, 3,000+ QA pairs, and the SOAM memory method.">
+  <meta name="keywords" content="StreaMem, SOAM, MLLM, Streaming, Long-term Memory, Benchmark, Video Understanding, Multimodal">
+  <meta name="author" content="Chen Wu, Xun Jiang, Zhenwei Zhu, Yun Ye, Juelu Zhang, Jiajun Zheng, Xing Xu, Heng Tao Shen">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tongji University, Ant Group">
+  <meta property="og:title" content="StreaMem: Can MLLMs Understand Real-World Streams with Long-Term Memory?">
+  <meta property="og:description" content="StreaMem evaluates real-time processing and long-term memory in MLLMs under real streaming, with 210 videos, 3,000+ QA pairs, and the SOAM memory method.">
+  <!-- TODO: 你的主页 URL -->
+  <meta property="og:url" content="https://[YOUR_DOMAIN]/streamem">
+  <!-- TODO: 1200x630 社交分享预览图，存在 static/images/ 下 -->
+  <meta property="og:image" content="https://[YOUR_DOMAIN]/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="StreaMem - Research Preview">
+  <!-- TODO: 发表日期 -->
+  <meta property="article:published_time" content="[YYYY-MM-DD]T00:00:00.000Z">
+  <meta property="article:author" content="Chen Wu">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="StreaMem">
+  <meta property="article:tag" content="MLLM">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- TODO: 机构/作者 Twitter -->
+  <meta name="twitter:site" content="@[twitter_handle]">
+  <meta name="twitter:creator" content="@[author_twitter]">
+  <meta name="twitter:title" content="StreaMem: Can MLLMs Understand Real-World Streams with Long-Term Memory?">
+  <meta name="twitter:description" content="StreaMem evaluates real-time processing and long-term memory in MLLMs under real streaming, with 210 videos, 3,000+ QA pairs, and the SOAM memory method.">
+  <meta name="twitter:image" content="https://[YOUR_DOMAIN]/static/images/social_preview.png">
+  <meta name="twitter:image:alt" content="StreaMem - Research Preview">
+
+  <!-- Academic/Research Specific（Google Scholar 引用信息） -->
+  <meta name="citation_title" content="StreaMem: Can MLLMs Understand Real-World Streams with Long-Term Memory?">
+  <meta name="citation_author" content="Wu, Chen">
+  <meta name="citation_author" content="Jiang, Xun">
+  <meta name="citation_author" content="Zhu, Zhenwei">
+  <meta name="citation_author" content="Ye, Yun">
+  <meta name="citation_author" content="Zhang, Juelu">
+  <meta name="citation_author" content="Zheng, Jiajun">
+  <meta name="citation_author" content="Xu, Xing">
+  <meta name="citation_author" content="Shen, Heng Tao">
+  <!-- TODO: 年份 / 会议 / PDF -->
+  <meta name="citation_publication_date" content="[YYYY]">
+  <meta name="citation_conference_title" content="[Conference Name]">
+  <meta name="citation_pdf_url" content="https://[YOUR_DOMAIN]/static/pdfs/paper.pdf">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <!-- TODO: 浏览器标签页标题 -->
+  <title>StreaMem | Real-World Streams with Long-Term Memory</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+
+  <!-- Critical CSS -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* 占位符高亮：方便定位待补信息，填好后删掉对应文字即可 */
+    .todo { background: #fff3b0; color: #8a6d00; padding: 0 .3em; border-radius: 3px; }
+  </style>
+
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <!-- Structured Data（学术 SEO，发布后有助于 Google Scholar 收录；TODO 项填好即可） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "StreaMem: Can MLLMs Understand Real-World Streams with Long-Term Memory?",
+    "description": "StreaMem evaluates real-time processing and long-term memory in MLLMs under real streaming, with 210 videos, 3,000+ QA pairs, and the SOAM memory method.",
+    "author": [
+      { "@type": "Person", "name": "Chen Wu", "affiliation": { "@type": "Organization", "name": "Tongji University" } },
+      { "@type": "Person", "name": "Xun Jiang", "affiliation": { "@type": "Organization", "name": "Tongji University" } },
+      { "@type": "Person", "name": "Zhenwei Zhu", "affiliation": { "@type": "Organization", "name": "Ant Group" } },
+      { "@type": "Person", "name": "Yun Ye", "affiliation": { "@type": "Organization", "name": "Ant Group" } },
+      { "@type": "Person", "name": "Juelu Zhang", "affiliation": { "@type": "Organization", "name": "Ant Group" } },
+      { "@type": "Person", "name": "Jiajun Zheng", "affiliation": { "@type": "Organization", "name": "Ant Group" } },
+      { "@type": "Person", "name": "Xing Xu", "affiliation": { "@type": "Organization", "name": "Tongji University" } },
+      { "@type": "Person", "name": "Heng Tao Shen", "affiliation": { "@type": "Organization", "name": "Tongji University" } }
+    ],
+    "datePublished": "[YYYY-MM-DD]",
+    "publisher": { "@type": "Organization", "name": "[Conference / Journal]" },
+    "url": "https://[YOUR_DOMAIN]/streamem",
+    "image": "https://[YOUR_DOMAIN]/static/images/social_preview.png",
+    "keywords": ["StreaMem", "SOAM", "MLLM", "Streaming", "Long-term Memory", "Benchmark"],
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ======================= More Works 下拉（暂不需要，已注释） =======================
+  <div class="more-works-container">
+    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
+      <i class="fas fa-flask"></i> More Works <i class="fas fa-chevron-down dropdown-arrow"></i>
+    </button>
+    <div class="more-works-dropdown" id="moreWorksDropdown">
+      <div class="dropdown-header">
+        <h4>More Works from Our Lab</h4>
+        <button class="close-btn" onclick="toggleMoreWorks()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="works-list">
+        <a href="#" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>[Paper Title 1]</h5>
+            <p>[Brief description.]</p>
+            <span class="work-venue">[Venue Year]</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  ====================================================================== -->
+
+  <main id="main-content">
+
+  <!-- ======================= 标题区 ======================= -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">
+              StreaMem: Can MLLMs Understand Real-World Streams with Long-Term Memory?
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Chen Wu<sup>1</sup>,</span>
+              <span class="author-block">Xun Jiang<sup>1</sup>,</span>
+              <span class="author-block">Zhenwei Zhu<sup>2</sup>,</span>
+              <span class="author-block">Yun Ye<sup>2</sup>,</span>
+              <span class="author-block">Juelu Zhang<sup>2</sup>,</span>
+              <span class="author-block">Jiajun Zheng<sup>2</sup>,</span>
+              <span class="author-block">Xing Xu<sup>1</sup>,</span>
+              <span class="author-block">Heng Tao Shen<sup>1</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Tongji University, <sup>2</sup>Ant Group
+              <!-- 发表信息（暂不需要，已注释）<br><em>[Conference name and year / arXiv preprint]</em> --></span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- TODO: 论文 PDF -->
+                <span class="link-block">
+                  <a href="#" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <!-- TODO: 数据集 -->
+                <span class="link-block">
+                  <a href="#" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="far fa-images"></i></span>
+                    <span>Dataset</span>
+                  </a>
+                </span>
+                <!-- TODO: 代码仓库 -->
+                <span class="link-block">
+                  <a href="#" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <!-- TODO: 演示视频（暂不需要，已注释）
+                <span class="link-block">
+                  <a href="#" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-youtube"></i></span>
+                    <span>Video</span>
+                  </a>
+                </span>
+                -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Teaser 主图（StreaMem + SOAM） ======================= -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <img src="static/images/intro.png" alt="Overview of StreaMem streaming scenarios and the SOAM memory pipeline" style="width:100%;">
+        <h2 class="subtitle has-text-centered">
+          <span class="dnerf">StreaMem</span> evaluates real-time processing and long-term memory
+          across four streaming scenarios, while <span class="dnerf">SOAM</span> continuously
+          builds external memory from incoming multimodal streams.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Abstract ======================= -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Real-world deployment of multimodal large language models (MLLMs) demands systems that
+              process continuous multimodal streaming inputs at a fixed rate, respond instantly, and
+              retain dynamically evolving long-term memory—capabilities that current MLLMs still
+              largely lack.
+            </p>
+            <p>
+              <span class="dnerf">StreaMem</span> is the first benchmark to jointly evaluate real-time
+              processing and long-term memory under a real-streaming protocol. It covers <b>4 scenarios
+              and 12 subtasks</b>, with <b>210 videos</b> of more than 30 minutes and <b>3,000+
+              open-ended QA pairs</b>, assessed by four metrics: FMA, MPT, APL, and ARL. Evaluation of
+              seven existing models confirms that real-time processing and long-term memory remain
+              unsolved under real-streaming conditions.
+            </p>
+            <p>
+              We further propose <span class="dnerf">SOAM</span>, a <b>Streaming Omni Agentic Memory</b>
+              that equips MLLMs with streaming understanding and external long-term memory without
+              training. SOAM combines semantic event segmentation, a biometric-anchored two-layer
+              memory graph, LLM-based routing, and multi-path hybrid retrieval, achieving
+              state-of-the-art performance among open-source models and methods of comparable scale.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Benchmark Overview ======================= -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full-width has-text-centered">
+          <h2 class="title is-3">Benchmark Overview</h2>
+          <img src="static/images/task_and_dataset_construction_process_and_pipeline.png"
+               alt="StreaMem task taxonomy, dataset construction pipeline, and real-streaming workflow" style="width:100%;">
+          <div class="content has-text-justified" style="margin-top:1rem;">
+            <p>
+              (a) Streaming memory task taxonomy spanning four scenarios and 12 subtasks.
+              (b) Three-step dataset construction pipeline: video collection, LLM-based QA annotation,
+              and human verification. (c) Unlike pseudo-streaming, which waits for each model response,
+              <b>real-streaming decouples data delivery from model processing</b> through a
+              producer-consumer architecture, exposing latency and input accumulation under
+              realistic streaming pressure.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Task Setup（12 子任务） ======================= -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full-width has-text-centered">
+          <h2 class="title is-3">Task Setup</h2>
+          <div class="content has-text-justified">
+            <p>
+              StreaMem organizes <b>12 subtasks</b> into <b>4 streaming scenarios</b>, covering
+              real-time perception, understanding, reasoning, and long-term memory evolution:
+            </p>
+            <ul>
+              <li><b>Streaming Episodic Perception</b> — Real-time Scene Information Backtracking (RIB),
+                Short-term Entity Tracking (SET), Immediate Interaction Content Recall (ICR).</li>
+              <li><b>Streaming Content Understanding</b> — Temporal Interval Judgment (TIJ),
+                Multimodal Synchronization Matching (MSM), Real-time Event Comprehension (REC).</li>
+              <li><b>Streaming Real-Time Reasoning</b> — Cross-temporal Causal Inference (CCI),
+                Long Timeline Integration (LTI), Multi-scenario Correlation Reasoning (MCR).</li>
+              <li><b>Streaming Memory Evolution</b> — Real-time Memory Reflection (RMR),
+                Episodic Memory Update (EMU), Prospective Content Insight (PCI).</li>
+            </ul>
+          </div>
+          <img src="static/images/task_overview.png" alt="12 subtasks across 4 streaming scenarios"
+               style="width:100%; margin-top:1rem;">
+          <div class="content has-text-justified" style="margin-top:1rem;">
+            <p>
+              <em>Overview of the 12 subtasks in StreaMem, grouped into four streaming scenarios.
+              Each subtask is illustrated with a representative QA example over the real-time
+              multimodal stream (video frames + audio).</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SOAM Method ======================= -->
+  <section class="section hero is-light" id="soam">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full-width has-text-centered">
+          <h2 class="title is-3">SOAM: Streaming Omni Agentic Memory</h2>
+          <img src="static/images/framework_soam.png"
+               alt="SOAM memory generation and question answering pathways" style="width:100%;">
+          <div class="content has-text-justified" style="margin-top:1rem;">
+            <p>
+              <span class="dnerf">SOAM</span> is a <b>training-free</b> streaming memory framework
+              built entirely on frozen models. Its <b>memory generation pathway</b> continuously
+              converts the incoming stream into structured event memories, while its <b>question
+              answering pathway</b> retrieves from the available memory snapshot without interrupting
+              stream ingestion.
+            </p>
+            <ul>
+              <li><b>Event Boundary Parser</b> segments the continuous stream into semantically
+                coherent events rather than arbitrary fixed-length chunks.</li>
+              <li><b>Biometric-Anchored Memory Builder</b> organizes event records and face-based
+                person identities into a two-layer memory graph.</li>
+              <li><b>LLM Router</b> decides whether the current real-time window is sufficient or
+                whether earlier evidence must be retrieved from long-term memory.</li>
+              <li><b>Multi-Path Hybrid Retriever</b> gathers complementary evidence through
+                semantic-temporal, entity co-occurrence, and temporal-anchor paths, then restores
+                chronological order for answer generation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Evaluation Results ======================= -->
+  <section class="section">
+    <div class="container evaluation-results-container">
+      <div class="columns is-centered">
+        <div class="column is-full-width has-text-centered">
+          <h2 class="title is-3">Evaluation Results</h2>
+
+          <div class="evaluation-results-scroll" tabindex="0" role="region"
+               aria-label="Scrollable evaluation figures">
+            <div class="evaluation-results-grid">
+              <figure class="result-card">
+                <a class="result-image-link" href="static/images/fma_heatmap.png"
+                   target="_blank" rel="noopener" title="View full-size FMA heatmap">
+                  <img src="static/images/fma_heatmap.png"
+                       alt="FMA heatmap for eight models across 12 StreaMem subtasks and overall average"
+                       loading="lazy">
+                </a>
+                <figcaption>
+                  <b>First-mention Accuracy (%)</b> across 12 subtasks and four streaming scenarios.
+                  Darker blue is better; SOAM achieves the best open-source average at 44.10%.
+                </figcaption>
+              </figure>
+
+              <figure class="result-card">
+                <a class="result-image-link" href="static/images/mpt_analysis.png"
+                   target="_blank" rel="noopener" title="View full-size MPT chart">
+                  <img src="static/images/mpt_analysis.png"
+                       alt="Horizontal bars comparing memory persistence time for all evaluated models"
+                       loading="lazy">
+                </a>
+                <figcaption>
+                  <b>Memory Persistence Time (seconds)</b>. Higher is better; SOAM attains the
+                  highest MPT at 668.41s.
+                </figcaption>
+              </figure>
+
+              <figure class="result-card">
+                <a class="result-image-link" href="static/images/latency_analysis.png"
+                   target="_blank" rel="noopener" title="View full-size latency chart">
+                  <img src="static/images/latency_analysis.png"
+                       alt="Grouped horizontal bars comparing APL and ARL for all evaluated models"
+                       loading="lazy">
+                </a>
+                <figcaption>
+                  <b>Processing and Response Latency (seconds)</b>. Lower APL and ARL are better;
+                  SOAM's 0.23s gap indicates minimal queueing overhead.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <span class="result-scroll-hint">Scroll horizontally to inspect all three figures →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Footer ======================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered" style="margin-bottom:1rem;">
+        <!-- TODO: 页脚图标链接（邮箱/PDF/GitHub） -->
+        <a class="icon-link" href="mailto:"><i class="fas fa-envelope"></i></a>
+        <a class="icon-link" href="#"><i class="fas fa-file-pdf"></i></a>
+        <a class="icon-link" href="#"><i class="fab fa-github"></i></a>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered">
+            <p>
+              This website is licensed under a
+              <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+            <p>
+              Built with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>,
+              adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  </main>
+
+</body>
+</html>
